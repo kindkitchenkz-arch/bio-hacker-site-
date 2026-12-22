@@ -349,12 +349,16 @@ $('lSend').addEventListener('click',async()=>{
   if(!ok) return;
   $('lSendErr').classList.add('hidden');$('lSend').disabled=true;$('lSend').textContent='Sending…';
   const now=new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  // Заявка уходит в два места: на почту (Web3Forms) и в Plan Space (Supabase). Достаточно, чтобы дошла хотя бы одна.
+  const toMail=fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({access_key:FORM_KEY,subject:`Consultation request (EN) — ${nm}`,from_name:'BIO-HACKER.ONE',
-        message:`Name: ${nm}\n\nPhone: ${ph}\n\nGoals: ${goals||"not specified"}\n\nApplication date: ${now}\n\nLanguage: English`})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.success) throw new Error(j.message||r.status);
+        message:`Name: ${nm}\n\nPhone: ${ph}\n\nGoals: ${goals||"not specified"}\n\nApplication date: ${now}\n\nLanguage: English`})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status);});
+  const toApp=fetch('https://cjqwqngxreahfntpwcvb.supabase.co/rest/v1/planspace_site_leads',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':'sb_publishable_4CFhMPLm9ksgvAKrm38myg_fDu4MP_R','Prefer':'return=minimal'},
+      body:JSON.stringify({name:nm,phone:ph,goals:goals||null,lang:'en'})}).then(r=>{if(!r.ok)throw new Error(r.status);});
+  try{
+    const res=await Promise.allSettled([toMail,toApp]);
+    if(!res.some(x=>x.status==='fulfilled')) throw new Error('send');
     $('leadForm').classList.add('hidden');$('leadDone').classList.remove('hidden');
   }catch(e){$('lSendErr').classList.remove('hidden');}
   finally{$('lSend').disabled=false;$('lSend').textContent='Submit application';}
