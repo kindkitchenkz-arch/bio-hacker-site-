@@ -183,6 +183,14 @@ h2{font-weight:650;letter-spacing:-.03em}
 .mission .wrap{max-width:820px}
 footer{background:#fff;border-top:1px solid var(--line)}
 @media (max-width:820px){.facts-in{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}.fact{padding:20px 16px}.fact b{font-size:23px}}
+
+/* ===== v4 (22 дек 2026): фото Айгерим на первом экране, команда – портреты кружками ===== */
+.hero-img img{object-position:50% 30%}
+.people{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:56px}
+.person{text-align:center}
+.ava{width:200px;height:200px;border-radius:50%;margin:0 auto;background-repeat:no-repeat;background-color:var(--soft)}
+.person h3{font-size:22px;margin-top:20px}
+@media (max-width:820px){.people{grid-template-columns:1fr 1fr;gap:16px}.ava{width:140px;height:140px}.person h3{font-size:18px}.hero-img img{aspect-ratio:4/5;object-position:50% 25%}}
 </style>
 </head>
 <body>
@@ -191,7 +199,7 @@ footer{background:#fff;border-top:1px solid var(--line)}
 <header class="hero"><div class="hero-in">
   <div class="hero-text"><span class="eyebrow">Нутрициология · биохимия · өмір салты</span><h1>Денсаулығыңызды жеке тәсілмен өзгертіңіз</h1><p>Біздің мақсатымыз – белгілерді жай ғана жою емес, олардың түпкі себебін анықтау, ағзаның тепе-теңдігін қалпына келтіру және оның оңтайлы жұмысын қамтамасыз ету, сонда дене өмірлік мақсаттарыңыздан алаңдатпайды. Сізде ғылыми деректерге және ағза биохимиясын терең түсінуге негізделген тамақтану мен өмір салты болады – олар денсаулықты, сұлулықты және жоғары энергияны қолдайды.</p>
   <div class="hero-cta"><a class="btn" href="#zayavka">Кеңеске жазылу</a><a class="btn ghost" href="#koleso">Тегін тесттен өту</a></div></div>
-  <div class="hero-img"><img src="../img/hero.jpg" alt=""></div>
+  <div class="hero-img"><img src="../img/aigerim.jpg" alt="Айгерім Әділ"></div>
 </div></header>
 <div class="facts"><div class="facts-in"><div class="fact"><b>2 сағат</b><span>кеңес</span></div><div class="fact"><b>8 апта</b><span>сүйемелдеу</span></div><div class="fact"><b>Онлайн</b><span>немесе кездесу</span></div><div class="fact"><b>Ғылым</b><span>биохимия және физиология</span></div></div></div>
 
@@ -293,8 +301,8 @@ footer{background:#fff;border-top:1px solid var(--line)}
   <div class="wrap">
     <h2>Біздің команда</h2>
     <p class="lead">Міндеттер, құқықтар, жауапкершілік, этика, адам денсаулығы, қартаю және ұзақ өмір сүру салаларындағы пәнаралық зерттеушілер.</p>
-    <div class="people"><div class="person"><img src="../img/aigerim.jpg" alt="Айгерім Әділ" width="900" height="1200"><h3>Айгерім Әділ</h3></div>
-    <div class="person"><img src="../img/dinara.jpg" alt="Динара Байдала" width="900" height="1379"><h3>Динара Байдала</h3></div></div>
+    <div class="people"><div class="person"><div class="ava" role="img" aria-label="Айгерім Әділ" style="background-image:url(../img/aigerim.jpg);background-size:200% auto;background-position:47% 13%"></div><h3>Айгерім Әділ</h3></div>
+    <div class="person"><div class="ava" role="img" aria-label="Динара Байдала" style="background-image:url(../img/dinara.jpg);background-size:150% auto;background-position:50% 6%"></div><h3>Динара Байдала</h3></div></div>
 
     <div class="block">
       <h3>Командамыздың тәжірибесі</h3>
